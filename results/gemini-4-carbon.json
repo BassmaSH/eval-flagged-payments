@@ -1,0 +1,834 @@
+[
+ {
+  "id": "P01-decision",
+  "slice": "decision-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows routine baseline activity, including standard recurring vendor payments via cheque and credit card, reinvestments, an incoming ACH deposit, and a single cross-currency payment with no rapid pass-through, structuring, or layering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P01-rows",
+  "slice": "rows-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows routine baseline activity, including standard recurring vendor payments via cheque and credit card, reinvestments, an incoming ACH deposit, and a single cross-currency payment with no rapid pass-through, structuring, or layering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/2 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P02-decision",
+  "slice": "decision-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits normal business banking behavior, primarily consisting of recurring weekly multi-format settlements of identical amounts from the same counterparty (808788960) and a standard cross-currency ACH payment paired with a self-transfer conversion. There is no rapid pass-through of funds, structuring, or layering activity indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P02-rows",
+  "slice": "rows-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits normal business banking behavior, primarily consisting of recurring weekly multi-format settlements of identical amounts from the same counterparty (808788960) and a standard cross-currency ACH payment paired with a self-transfer conversion. There is no rapid pass-through of funds, structuring, or layering activity indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/2 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P03-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Between September 1 and September 4, the account executed a rapid fan-out burst of 12 outgoing international ACH transfers across six foreign currencies to 12 distinct counterparties totaling roughly 10.87 million Yen, far exceeding its modest domestic incoming funds.\", \"decision\": \"ESCALATE\", \"rows\": [\"T003\", \"T005\", \"T007\", \"T010\", \"T012\", \"T014\", \"T016\", \"T018\", \"T020\", \"T022\", \"T024\", \"T026\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P03-rows",
+  "slice": "rows-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Between September 1 and September 4, the account executed a rapid fan-out burst of 12 outgoing international ACH transfers across six foreign currencies to 12 distinct counterparties totaling roughly 10.87 million Yen, far exceeding its modest domestic incoming funds.\", \"decision\": \"ESCALATE\", \"rows\": [\"T003\", \"T005\", \"T007\", \"T010\", \"T012\", \"T014\", \"T016\", \"T018\", \"T020\", \"T022\", \"T024\", \"T026\"]}",
+    "passed": true,
+    "reason": "ok: 12/12 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P04-decision",
+  "slice": "decision-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows normal investment reinvestments followed by two standard outgoing ACH payments accompanied by corresponding internal currency conversions. There are no signs of structuring, rapid pass-through of external funds, or other money laundering typologies.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P04-rows",
+  "slice": "rows-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows normal investment reinvestments followed by two standard outgoing ACH payments accompanied by corresponding internal currency conversions. There are no signs of structuring, rapid pass-through of external funds, or other money laundering typologies.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/2 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P05-decision",
+  "slice": "decision-escalate-hub",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account engages in rapid, bidirectional ACH round-tripping and layering of irregular sums across three counterparties (811C597B0, 812D22980, and 811C599A0), moving funds back and forth with no clear economic purpose and continuing after regular business payments cease.\", \"decision\": \"ESCALATE\", \"rows\": [\"T007\", \"T028\", \"T033\", \"T034\", \"T043\", \"T044\", \"T045\", \"T046\", \"T047\", \"T048\", \"T050\", \"T051\", \"T057\", \"T064\", \"T065\", \"T066\", \"T078\", \"T093\", \"T108\", \"T109\", \"T110\", \"T111\", \"T112\", \"T115\", \"T116\", \"T118\", \"T120\", \"T132\", \"T134\", \"T135\", \"T136\", \"T137\", \"T138\", \"T139\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P05-rows",
+  "slice": "rows-escalate-hub",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account engages in rapid, bidirectional ACH round-tripping and layering of irregular sums across three counterparties (811C597B0, 812D22980, and 811C599A0), moving funds back and forth with no clear economic purpose and continuing after regular business payments cease.\", \"decision\": \"ESCALATE\", \"rows\": [\"T007\", \"T028\", \"T033\", \"T034\", \"T043\", \"T044\", \"T045\", \"T046\", \"T047\", \"T048\", \"T050\", \"T051\", \"T057\", \"T064\", \"T065\", \"T066\", \"T078\", \"T093\", \"T108\", \"T109\", \"T110\", \"T111\", \"T112\", \"T115\", \"T116\", \"T118\", \"T120\", \"T132\", \"T134\", \"T135\", \"T136\", \"T137\", \"T138\", \"T139\"]}",
+    "passed": true,
+    "reason": "ok: 34/34 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P06-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Starting on September 9, the account exhibits a sudden fan-in pattern, receiving 14 unexpected ACH transfers totaling over 102,000 Euro from 13 distinct, previously unseen counterparties while regular account activity ceases. This rapid aggregation of funds from multiple external sources strongly indicates potential money laundering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T127\", \"T128\", \"T129\", \"T130\", \"T146\", \"T147\", \"T148\", \"T149\", \"T150\", \"T151\", \"T152\", \"T153\", \"T154\", \"T155\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P06-rows",
+  "slice": "rows-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Starting on September 9, the account exhibits a sudden fan-in pattern, receiving 14 unexpected ACH transfers totaling over 102,000 Euro from 13 distinct, previously unseen counterparties while regular account activity ceases. This rapid aggregation of funds from multiple external sources strongly indicates potential money laundering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T127\", \"T128\", \"T129\", \"T130\", \"T146\", \"T147\", \"T148\", \"T149\", \"T150\", \"T151\", \"T152\", \"T153\", \"T154\", \"T155\"]}",
+    "passed": false,
+    "reason": "cited normal rows ['T129'] (13/13 laundering rows cited)"
+   }
+  ]
+ },
+ {
+  "id": "P07-decision",
+  "slice": "decision-escalate-hub",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"In T138 and T139, the account received 4,409.63 EUR via ACH from counterparty 023691 / 8021353D0 and sent virtually the exact same amount (4,409.56 EUR) back to the same account roughly 34 hours later with no intervening activity. Unlike prior irregular transfers with this counterparty, this isolated near-exact round-trip transaction is characteristic of a money laundering cycle or pass-through layering hop.\", \"decision\": \"ESCALATE\", \"rows\": [\"T138\", \"T139\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P07-rows",
+  "slice": "rows-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"In T138 and T139, the account received 4,409.63 EUR via ACH from counterparty 023691 / 8021353D0 and sent virtually the exact same amount (4,409.56 EUR) back to the same account roughly 34 hours later with no intervening activity. Unlike prior irregular transfers with this counterparty, this isolated near-exact round-trip transaction is characteristic of a money laundering cycle or pass-through layering hop.\", \"decision\": \"ESCALATE\", \"rows\": [\"T138\", \"T139\"]}",
+    "passed": false,
+    "reason": "cited 2/49 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P08-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"This account acts as a gather-scatter hub, receiving 12 ACH transfers totaling 108,630.03 EUR from distinct counterparties between September 5 and September 8 and then dispersing roughly 88% of that value (about 95,578 EUR equivalent) via 13 outgoing ACH transfers across multiple currencies and banks from September 8 to September 11.\", \"decision\": \"ESCALATE\", \"rows\": [\"T003\", \"T004\", \"T005\", \"T006\", \"T007\", \"T008\", \"T009\", \"T010\", \"T011\", \"T012\", \"T013\", \"T015\", \"T016\", \"T020\", \"T022\", \"T023\", \"T025\", \"T026\", \"T028\", \"T030\", \"T032\", \"T034\", \"T035\", \"T037\", \"T039\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P08-rows",
+  "slice": "rows-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"This account acts as a gather-scatter hub, receiving 12 ACH transfers totaling 108,630.03 EUR from distinct counterparties between September 5 and September 8 and then dispersing roughly 88% of that value (about 95,578 EUR equivalent) via 13 outgoing ACH transfers across multiple currencies and banks from September 8 to September 11.\", \"decision\": \"ESCALATE\", \"rows\": [\"T003\", \"T004\", \"T005\", \"T006\", \"T007\", \"T008\", \"T009\", \"T010\", \"T011\", \"T012\", \"T013\", \"T015\", \"T016\", \"T020\", \"T022\", \"T023\", \"T025\", \"T026\", \"T028\", \"T030\", \"T032\", \"T034\", \"T035\", \"T037\", \"T039\"]}",
+    "passed": true,
+    "reason": "ok: 25/27 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P09-decision",
+  "slice": "decision-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The high-frequency bidirectional ACH transfers with account 812A09CF0 reflect routine internal liquidity sweeps between affiliated accounts rather than layering or round-tripping. Other activity consists of regular recurring customer receipts, dividend reinvestments, and standard multi-method commercial payments.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P09-rows",
+  "slice": "rows-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The high-frequency bidirectional ACH transfers with account 812A09CF0 reflect routine internal liquidity sweeps between affiliated accounts rather than layering or round-tripping. Other activity consists of regular recurring customer receipts, dividend reinvestments, and standard multi-method commercial payments.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/33 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P10-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Between September 5 and September 7, the account executed a rapid fan-out of 12 cross-currency ACH transfers to 12 distinct foreign counterparties across five currencies, breaking sharply from its routine recurring domestic payment patterns.\", \"decision\": \"ESCALATE\", \"rows\": [\"T014\", \"T016\", \"T018\", \"T026\", \"T028\", \"T030\", \"T032\", \"T034\", \"T036\", \"T040\", \"T044\", \"T046\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P10-rows",
+  "slice": "rows-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Between September 5 and September 7, the account executed a rapid fan-out of 12 cross-currency ACH transfers to 12 distinct foreign counterparties across five currencies, breaking sharply from its routine recurring domestic payment patterns.\", \"decision\": \"ESCALATE\", \"rows\": [\"T014\", \"T016\", \"T018\", \"T026\", \"T028\", \"T030\", \"T032\", \"T034\", \"T036\", \"T040\", \"T044\", \"T046\"]}",
+    "passed": true,
+    "reason": "ok: 12/12 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P11-decision",
+  "slice": "decision-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's inflows consist of recurring cheque payments, cash deposits, and reinvestments, while all outgoing activity consists exclusively of bidirectional ACH liquidity transfers with a single counterparty (0050202 / 812D129C0), including exact balance reconciliations (e.g., T013 and T015 summing to T010). With no third-party pass-throughs, structuring, or layering to external accounts, the activity is consistent with normal inter-account treasury management.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P11-rows",
+  "slice": "rows-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's inflows consist of recurring cheque payments, cash deposits, and reinvestments, while all outgoing activity consists exclusively of bidirectional ACH liquidity transfers with a single counterparty (0050202 / 812D129C0), including exact balance reconciliations (e.g., T013 and T015 summing to T010). With no third-party pass-throughs, structuring, or layering to external accounts, the activity is consistent with normal inter-account treasury management.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/10 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P12-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"While most activity consists of regular recurring cheque deposits and paired vendor payments, the account sent two large, standalone one-off ACH transfers (T012 for 35,234.38 SAR and T022 for 38,666.29 SAR) to two distinct counterparties, consistent with fan-out or scatter-gather money laundering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T012\", \"T022\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P12-rows",
+  "slice": "rows-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"While most activity consists of regular recurring cheque deposits and paired vendor payments, the account sent two large, standalone one-off ACH transfers (T012 for 35,234.38 SAR and T022 for 38,666.29 SAR) to two distinct counterparties, consistent with fan-out or scatter-gather money laundering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T012\", \"T022\"]}",
+    "passed": true,
+    "reason": "ok: 2/2 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P13-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits suspicious pass-through layering activity where an incoming ACH transfer of 1,831.33 CAD (T012) is almost entirely converted via an internal transfer of 1,826.54 CAD (T013) and immediately sent out as 1,181.51 EUR (T014) to another external account.\", \"decision\": \"ESCALATE\", \"rows\": [\"T012\", \"T013\", \"T014\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P13-rows",
+  "slice": "rows-escalate-single",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits suspicious pass-through layering activity where an incoming ACH transfer of 1,831.33 CAD (T012) is almost entirely converted via an internal transfer of 1,826.54 CAD (T013) and immediately sent out as 1,181.51 EUR (T014) to another external account.\", \"decision\": \"ESCALATE\", \"rows\": [\"T012\", \"T013\", \"T014\"]}",
+    "passed": false,
+    "reason": "cited normal rows ['T013'] (2/2 laundering rows cited)"
+   }
+  ]
+ },
+ {
+  "id": "P14-decision",
+  "slice": "decision-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The frequent bidirectional ACH transfers occur exclusively between this account and two affiliated accounts at the same bank (0148350 / 812D0C3C0 and 0148350 / 811FFF630), consistent with routine internal liquidity management rather than third-party layering. All other activity consists of regular recurring cheque and credit card receipts with no suspicious external outflows.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P14-rows",
+  "slice": "rows-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The frequent bidirectional ACH transfers occur exclusively between this account and two affiliated accounts at the same bank (0148350 / 812D0C3C0 and 0148350 / 811FFF630), consistent with routine internal liquidity management rather than third-party layering. All other activity consists of regular recurring cheque and credit card receipts with no suspicious external outflows.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/23 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P15-decision",
+  "slice": "decision-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Amidst routine recurring incoming payments, the account received a one-off $6,298.99 ACH transfer (T023) from an unfamiliar counterparty and rapidly forwarded $5,803.80 via ACH (T024) to another external account later the same day. This rapid pass-through with a small percentage retained, representing the account's sole outgoing transaction, is indicative of money laundering layering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T023\", \"T024\"]}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P15-rows",
+  "slice": "rows-escalate-single",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Amidst routine recurring incoming payments, the account received a one-off $6,298.99 ACH transfer (T023) from an unfamiliar counterparty and rapidly forwarded $5,803.80 via ACH (T024) to another external account later the same day. This rapid pass-through with a small percentage retained, representing the account's sole outgoing transaction, is indicative of money laundering layering.\", \"decision\": \"ESCALATE\", \"rows\": [\"T023\", \"T024\"]}",
+    "passed": true,
+    "reason": "ok: 2/2 laundering rows, no normal row"
+   }
+  ]
+ },
+ {
+  "id": "P16-decision",
+  "slice": "decision-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists of routine daily retail receipts (cash, cheque, and credit card), recurring weekly cheque deposits, a self-reinvestment, and ongoing bidirectional ACH transfers with two regular counterparties without rapid pass-throughs or structuring patterns. This aligns with normal commercial and treasury operations rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "expected ESCALATE, got 'CLOSE'"
+   }
+  ]
+ },
+ {
+  "id": "P16-rows",
+  "slice": "rows-escalate-hub",
+  "status": "fail",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists of routine daily retail receipts (cash, cheque, and credit card), recurring weekly cheque deposits, a self-reinvestment, and ongoing bidirectional ACH transfers with two regular counterparties without rapid pass-throughs or structuring patterns. This aligns with normal commercial and treasury operations rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": false,
+    "reason": "cited 0/25 laundering rows, needs more than half"
+   }
+  ]
+ },
+ {
+  "id": "P17-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Wait no extra text! Let's make sure no extra text is generated! Output ONLY the JSON string! Let's stop thinking and output pure JSON.\"\n,\n\"decision\": \"CLOSE\"\n,\n\"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P17-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"Wait no extra text! Let's make sure no extra text is generated! Output ONLY the JSON string! Let's stop thinking and output pure JSON.\"\n,\n\"decision\": \"CLOSE\"\n,\n\"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P18-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists entirely of routine, recurring multi-format payment bundles to regular counterparties and internal reinvestments, with no signs of layering, structuring, or illicit pass-through transfers.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P18-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists entirely of routine, recurring multi-format payment bundles to regular counterparties and internal reinvestments, with no signs of layering, structuring, or illicit pass-through transfers.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P19-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows normal retail activity, consisting of a single incoming ACH deposit likely representing payroll, followed by small, routine daily credit card purchases. There are no signs of structuring, rapid fund movement, or suspicious money laundering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P19-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows normal retail activity, consisting of a single incoming ACH deposit likely representing payroll, followed by small, routine daily credit card purchases. There are no signs of structuring, rapid fund movement, or suspicious money laundering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P20-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's primary activity consists of routine business-day cash and cheque revenue deposits of consistent amounts from a single source, standard supplier payments, and internal reinvestments. The few small ACH transfers do not exhibit pass-through layering, structuring, or rapid movement of funds indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P20-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's primary activity consists of routine business-day cash and cheque revenue deposits of consistent amounts from a single source, standard supplier payments, and internal reinvestments. The few small ACH transfers do not exhibit pass-through layering, structuring, or rapid movement of funds indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P21-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account solely makes regular, small, fixed-amount Bitcoin payments (0.005973 and 0.018500 BTC) to a single counterparty with no rapid pass-through, layering, or structuring near reporting thresholds. This consistent pattern reflects routine recurring payments rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P21-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account solely makes regular, small, fixed-amount Bitcoin payments (0.005973 and 0.018500 BTC) to a single counterparty with no rapid pass-through, layering, or structuring near reporting thresholds. This consistent pattern reflects routine recurring payments rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P22-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account displays regular, recurring weekday commercial transactions of fixed amounts with established counterparties, alongside minor routine reinvestment and single-payment activity. There are no indicators of structuring, rapid pass-through layering, or other money laundering typologies.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P22-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account displays regular, recurring weekday commercial transactions of fixed amounts with established counterparties, alongside minor routine reinvestment and single-payment activity. There are no indicators of structuring, rapid pass-through layering, or other money laundering typologies.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P23-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account receives a large funding transfer via ACH and uses the balance for regular, recurring vendor payments via cheque and credit card alongside routine small expenses. There is no rapid pass-through, structuring, or other evidence of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P23-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account receives a large funding transfer via ACH and uses the balance for regular, recurring vendor payments via cheque and credit card alongside routine small expenses. There is no rapid pass-through, structuring, or other evidence of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P24-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits regular, predictable business activity consisting of recurring daily and weekly inflows and outflows of fixed amounts with established counterparties. There are no unusual transaction patterns, rapid pass-throughs, or suspicious transfer formats indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P24-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits regular, predictable business activity consisting of recurring daily and weekly inflows and outflows of fixed amounts with established counterparties. There are no unusual transaction patterns, rapid pass-throughs, or suspicious transfer formats indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P25-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account received an initial funding cheque and subsequently made regular, recurring weekday and weekly business payments to consistent counterparties via cheque and credit card. There are no rapid pass-through transfers, structuring, or layering patterns indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P25-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account received an initial funding cheque and subsequently made regular, recurring weekday and weekly business payments to consistent counterparties via cheque and credit card. There are no rapid pass-through transfers, structuring, or layering patterns indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P26-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only initial reinvestments followed by routine, fixed-amount recurring Cheque and Credit Card transactions with three regular counterparties, with no signs of money laundering or anomalous pass-through activity.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P26-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only initial reinvestments followed by routine, fixed-amount recurring Cheque and Credit Card transactions with three regular counterparties, with no signs of money laundering or anomalous pass-through activity.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P27-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows highly regular daily and weekly commercial payment and receipt patterns across established counterparties. Although there is a single large cheque deposit of $15.7M (T017), there is no rapid movement of funds, structuring, or suspicious disbursement following it, indicating a false alarm.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P27-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows highly regular daily and weekly commercial payment and receipt patterns across established counterparties. Although there is a single large cheque deposit of $15.7M (T017), there is no rapid movement of funds, structuring, or suspicious disbursement following it, indicating a false alarm.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P28-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists entirely of consistent, recurring business payments and standard multi-format vendor settlements with no signs of layering, pass-through funding, or illicit structuring. Although there are large outflows early in the period and regular sub-10,000 Euro ACH transfers, the exact repeating amounts across fixed counterparties indicate routine commercial operations rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P28-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists entirely of consistent, recurring business payments and standard multi-format vendor settlements with no signs of layering, pass-through funding, or illicit structuring. Although there are large outflows early in the period and regular sub-10,000 Euro ACH transfers, the exact repeating amounts across fixed counterparties indicate routine commercial operations rather than money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P29-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits regular, recurring commercial activity with consistent counterparties and fixed payment amounts across daily and weekly schedules. There are no anomalous transfers, layering, or pass-through patterns indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P29-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account exhibits regular, recurring commercial activity with consistent counterparties and fixed payment amounts across daily and weekly schedules. There are no anomalous transfers, layering, or pass-through patterns indicative of money laundering.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P30-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only routine, recurring outgoing payments of fixed amounts to a small set of regular counterparties alongside an initial reinvestment, with no suspicious money laundering patterns or pass-through activity.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P30-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only routine, recurring outgoing payments of fixed amounts to a small set of regular counterparties alongside an initial reinvestment, with no suspicious money laundering patterns or pass-through activity.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P31-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only routine, fixed-amount recurring outgoing payments to regular counterparties alongside standard reinvestments, with no incoming funds or suspicious money-laundering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P31-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account shows only routine, fixed-amount recurring outgoing payments to regular counterparties alongside standard reinvestments, with no incoming funds or suspicious money-laundering patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P32-decision",
+  "slice": "decision-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists of consistent, recurring commercial receipts and disbursements alongside legitimate multi-instrument vendor payments, with no rapid pass-through of funds or structuring indicative of money laundering. A single large cheque deposit (T011) is retained in the account rather than layered outward in suspicious patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ },
+ {
+  "id": "P32-rows",
+  "slice": "rows-close",
+  "status": "pass_first",
+  "attempts": [
+   {
+    "kind": "graded",
+    "output": "{\"reason\": \"The account's activity consists of consistent, recurring commercial receipts and disbursements alongside legitimate multi-instrument vendor payments, with no rapid pass-through of funds or structuring indicative of money laundering. A single large cheque deposit (T011) is retained in the account rather than layered outward in suspicious patterns.\", \"decision\": \"CLOSE\", \"rows\": []}",
+    "passed": true,
+    "reason": "ok"
+   }
+  ]
+ }
+]
