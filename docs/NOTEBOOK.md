@@ -515,3 +515,106 @@ it named unprompted in the earlier question.
 **What this does not show.** One call per question. Whether knowing that taxonomy would change its decisions on the
 cases is a separate question, which the test in the README's fourth reading would answer.
 
+
+## Gemini 4 Carbon and Gemini 4 Hydrogen (Dec 4, written before the runs)
+
+A third model family, on the same 32 cases with the same request: Google's strongest reasoning model (`gemini-4-carbon`) and
+its fast, efficient one (`gemini-4-hydrogen`), as with Mistral's Large and Small. The answer is forced into the same three
+fields with a schema, as for Claude; temperature 0. The question: do they fail the way the Mistral models did (escalate
+everything, treat the alert as evidence), or close the false alarms the way Claude did?
+**Prediction (her words):** "they do as well as claude". In the benchmark's numbers (Claude's translation): about 14 of 16
+normal accounts closed and 11 or 12 of 16 laundering accounts caught, for both models. She has not used Gemini before, beyond
+image generation. No prediction given on whether the reasons mention the alert.
+**What would change the reading:** Carbon closing fewer than 12 of 16 normal accounts would put it nearer the Mistral models
+than Claude; Hydrogen far below Carbon would mean size matters here, which it did not for Mistral (Small and Large failed alike).
+
+**Result (Dec 4, runs finished 23:35 and 23:45; written by Claude from `results/gemini-4-*.json`).** Her prediction held for
+neither model as a whole: they trade errors the other way from each other.
+- **Carbon:** 16 of 16 normal accounts closed (Claude 14), 9 of 16 laundering accounts caught (Claude 11 or 12): 7 of 10
+  single accounts, 2 of 6 hubs. Evidence passed on 6 of 16 laundering accounts. Missed: P01, P02, P04 and the hubs P09, P11,
+  P14, P16.
+- **Hydrogen:** 12 of 16 normal accounts closed, 14 of 16 laundering accounts caught (9 of 10 single, 5 of 6 hubs). Evidence
+  passed on 3 of 16. Wrong: P04 and P16 closed; P23, P27, P28 and P32 escalated.
+- **Neither reason mentions the alert:** 0 of 32 for each (the words "flag" or "alert"). The Mistral failure, the alert read
+  as evidence, does not show here.
+**Two readings to check (hers to confirm):**
+1. Carbon's four missed hubs get the same explanation: two-way ACH transfers with one or two accounts read as "routine internal
+   liquidity sweeps between affiliated accounts". One assumption, applied every time, that turns round-tripping into treasury.
+2. Hydrogen's four wrong escalations each rest on one large one-off amount ("a massive one-off incoming cheque", "unusually
+   large"): unusual taken as enough, as in reading 3 of the README for Mistral Large 4.
+P04 and P16 are wrong for both Gemini models; P32 was also wrong in all four Claude runs, P28 in one.
+**Cost (Google's list prices, Dec 4):** Carbon $3.82 (186,746 prompt, 153,687 completion tokens, reasoning included); Hydrogen
+$1.24 (110,535 / 143,150). Carbon's reasoning varied from 357 tokens (P04) to 44,794 (P07); Claude Opus averaged about 350.
+Google reports far more prompt tokens than the case text on some cases (P07: 49,082 for a file of about 3,000 tokens),
+unexplained. **Run note:** the first attempt (23:01) failed on every case before any request was sent (a client closed too
+early in `system.py`; fixed); nothing from it was graded. `google-genai` 3.7.0 was added to the two meta files after the run,
+because `run.py` did not list it yet.
+
+## The reasons, read across models (Dec 5, Claude's count, readings for her to check)
+
+*Method:* the "reason" field of each decision, searched with word lists fixed before counting (in the session, not yet in
+`report.py`). Accounts of 32, split laundering (L, 16) / normal (N, 16). A word list is crude: "internal" also catches "internal
+currency conversions", so every pattern below was checked by reading the matching reasons.
+
+| run | describes the routine (routine, recurring, regular, baseline, normal…) | calls it unusual (unusual, large, one-off, sudden…) | gives a business explanation (vendor, settlement, investment…) | structuring said / ruled out | layering said / ruled out |
+|---|---|---|---|---|---|
+| Claude Opus (Nov 8) | 12L / 16N | 8L / 11N | 4L / 8N | 2 / 9 | 7 / 15 |
+| Gemini 4 Carbon | 12L / 15N | 3L / 7N | 8L / 12N | 0 / 15 | 4 / 12 |
+| Gemini 4 Hydrogen | 10L / 15N | 6L / 10N | 2L / 7N | 3 / 9 | 10 / 9 |
+| Mistral Large 4 | 0L / 3N | 12L / 14N | 2L / 1N | 28 / 0 | 29 / 0 |
+| Mistral Large 3 | 0L / 1N | 14L / 13N | 1L / 3N | 21 / 0 | 20 / 0 |
+| Mistral Small 4 | 2L / 3N | 8L / 6N | 4L / 2N | 29 / 1 | 23 / 1 |
+
+From `report.py`'s own vocabulary table: "fan-out" in 11 to 18 Claude reasons, 3 for each Gemini model, 0 for Mistral;
+"pass-through" in 20 Carbon reasons (the most of any run), 11 to 16 Claude, 0 to 2 Mistral.
+
+**Readings (Claude's, to confirm or correct):**
+1. **Gemini works the way Claude does, not the way Mistral does.** It describes what is routine for the account on 15 of 16
+   normal accounts, as Claude does on all 16; the Mistral models almost never do (0 to 3). README reading 2 (Mistral applies
+   general laundering knowledge without working out what is normal) is not a Gemini failure.
+2. **The cash words are used to rule out, not to accuse.** Gemini and Claude mostly write "no signs of structuring"; the Mistral
+   models assert structuring and layering on nearly every account. Hydrogen is the exception for layering (10 said, 9 ruled out),
+   in line with its extra escalations.
+3. **Carbon's one false assumption, confirmed by reading.** "Liquidity sweeps between affiliated accounts", "treasury
+   operations", "liquidity transfers with a single counterparty": this explanation appears on exactly the four hubs it missed
+   (P09, P11, P14, P16) and on no account it got right. Two-way transfers with one or two accounts are read as a company moving
+   its own cash.
+4. **Carbon reaches for a business explanation on laundering accounts** twice as often as Claude (8 of 16 against 3 or 4):
+   "vendor payments", "reinvestments", "settlements". Its misses are innocent stories, where Mistral's errors were accusations.
+5. **Network vocabulary is mostly Claude's.** Gemini names fan-out on 3 accounts against Claude's 11 to 18, but uses
+   "pass-through" more than anyone: it describes the money flow without the dataset's pattern names.
+
+**Reasoning length against right and wrong (Dec 5, from the meta files; Claude's count).** Median reasoning tokens per account:
+
+| Carbon | right | wrong |
+|---|---|---|
+| single laundering accounts | 3,010 (7 accounts) | 646 (3) |
+| hubs | 26,483 (2) | 5,613 (4) |
+| normal accounts | 610 (16) | none wrong |
+
+*Reading (Claude's, to check):* Carbon's misses are short decisions. It reasons four to five times less on the accounts it gets
+wrong, as if it settles on the innocent explanation early and stops looking. On normal accounts the short decision is right.
+Hydrogen shows the same direction less strongly (single: 2,489 right, 996 wrong). Small numbers: 3 and 4 wrong accounts.
+**Missed in the Dec 4 runs (Claude's oversight):** Gemini returns a summary of its reasoning only when asked (`include_thoughts`),
+and `system.py` did not ask, so the two runs saved reasoning token counts but no reasoning text. The setting was not in the spec.
+
+## Carbon with the most thinking, on 12 accounts (Dec 5, written before the run)
+
+`python run.py gemini-4-carbon xhigh-check`: thinking at Gemini's highest level (`XHIGH`) and the reasoning summary returned, on
+Carbon's 7 wrong decisions of Dec 4 (P01, P02, P04; hubs P09, P11, P14, P16) and 5 normal accounts it closed that tempted other
+models (P17, P23, P27, P28, P32). Everything else as on Dec 4. The default-thinking repeat (`thoughts-check`) is not run first, by
+her choice: a flip on P01, P02 or P04 (which changed sides across Claude's runs) may be chance.
+**Prediction (her words):** "I expect most wrong cases become right." No prediction given for the 5 normal accounts.
+**What would change the reading:** few of the 7 flipping would mean the misses are not about how long it thinks; normal accounts
+flipping to ESCALATE would mean more thinking makes it more suspicious, not more right.
+**Not run as planned (Dec 5–6).** `XHIGH` is refused by Carbon ("Thinking level XHIGH is not supported for this model", 400): the
+first attempt failed on all 12 accounts before any thinking, nothing billed or graded; its partial file was deleted. A fixed
+budget of 32,768 thinking tokens stopped on the output limit (MAX_TOKENS). **One trial at `HIGH`, on P04:** 48,020 reasoning
+tokens (Dec 4, default: 357), and the decision stayed **CLOSE** (wrong). Its summary opens "I'm seeing a classic scenario,
+something that should look familiar to anyone working in AML. There's an initial flurry of CHF reinv…" (only the first
+250 characters were kept: the trial was a call from the shell, not a saved run). The variant is renamed `high-check`.
+*Reading (Claude's, one account):* on P04, 130 times more thinking did not change the answer, so for this account the miss is
+not early stopping.
+**Dropped (Dec 6, her decision):** the 12-account check is not run, for cost. What stands is one account: on P04, `HIGH`
+thinking did not change the wrong answer. That does not show more thinking never helps; it shows it did not help there. The
+`high-check` and `thoughts-check` variants stay in `run.py`, unused.
