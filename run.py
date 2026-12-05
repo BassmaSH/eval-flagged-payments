@@ -45,7 +45,14 @@ from paths import GOLDEN, RESULTS, ROOT, VARIANTS_DIR  # noqa: E402
 #   schema:      give a Mistral model Claude's schema instead of JSON mode
 #   temperature: 0 unless said otherwise
 #   neutral:     "This account was selected for review." in place of the alert line
+#   thinking_config: Gemini's thinking settings (level, reasoning summary); API defaults if absent
+#   cases:       run only these accounts (a check on a few cases); all 32 if absent
 # A new variant is one new line here.
+
+# Dec 5: Gemini 4 Carbon's 7 wrong decisions of Dec 4 (short reasoning), and 5 normal accounts it
+# closed that tempted other models (Hydrogen escalated P23, P27, P28, P32; Claude escalated P17
+# three times).
+CARBON_CHECK = ["P01", "P02", "P04", "P09", "P11", "P14", "P16", "P17", "P23", "P27", "P28", "P32"]
 VARIANTS = {
     "": {},  # the plain run
     "simulated": {"extra": "simulated"},
@@ -55,6 +62,11 @@ VARIANTS = {
     "schema": {"schema": True},
     "schema-temp1": {"schema": True, "temperature": 1},  # normal randomness, as Claude ran
     "method-neutral": {"extra": "method", "neutral": True},
+    "high-check": {  # Carbon refuses XHIGH (400 INVALID_ARGUMENT, Dec 5): HIGH is its highest level
+        "thinking_config": {"thinking_level": "HIGH", "include_thoughts": True},
+        "cases": CARBON_CHECK,
+    },
+    "thoughts-check": {"thinking_config": {"include_thoughts": True}, "cases": CARBON_CHECK},
 }
 
 
@@ -77,9 +89,15 @@ def read_arguments(argv: list[str]) -> tuple[str, str, str]:
     return model, variant, repeat
 
 
+def only_cases(cases: list[dict], variant: str) -> list[dict]:
+    """The golden lines of the variant's accounts (both lines of each), or all of them."""
+    keep = VARIANTS[variant].get("cases")
+    return [case for case in cases if case["id"][:3] in keep] if keep else cases
+
+
 def variant_settings(variant: str) -> dict:
-    """The table row, with the file name under "extra" replaced by the paragraph it holds."""
-    settings = dict(VARIANTS[variant])
+    """The table row for ModelSystem: "extra" read from its file, "cases" left out."""
+    settings = {k: v for k, v in VARIANTS[variant].items() if k != "cases"}
     if "extra" in settings:
         settings["extra"] = (VARIANTS_DIR / f"{settings['extra']}.txt").read_text().strip()
     return settings
@@ -101,9 +119,9 @@ def code_version() -> str:
 
 
 def library_versions() -> dict[str, str]:
-    """The installed versions of the two model libraries."""
+    """The installed versions of the three model libraries."""
     versions = {}
-    for library in ("mistralai", "anthropic"):
+    for library in ("mistralai", "anthropic", "google-genai"):
         with contextlib.suppress(metadata.PackageNotFoundError):  # not installed: left out
             versions[library] = metadata.version(library)
     return versions
@@ -203,7 +221,7 @@ def main(argv: list[str]) -> int:
         answer_case = ModelSystem(model, **variant_settings(variant))
 
     # evals-kit refuses a golden line whose grader it does not know: this eval adds two of its own
-    cases = load_golden(GOLDEN, grader_names=GRADER_NAMES)
+    cases = only_cases(load_golden(GOLDEN, grader_names=GRADER_NAMES), variant)
     results = run_and_save(cases, answer_case, run_name)
     print(f"## {run_name}\n")
     print(format_table(summarize(results)))

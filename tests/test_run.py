@@ -85,14 +85,30 @@ def test_the_table_only_uses_settings_the_system_accepts():
         "schema",
         "temperature",
         "neutral",
+        "thinking_config",
     }  # ModelSystem's arguments, besides the model
     for name, row in run.VARIANTS.items():
-        assert set(row) <= accepted, name
+        assert set(row) - {"cases"} <= accepted, name  # "cases" is run.py's, never passed on
     try:
         from system import ModelSystem  # needs mistralai: checked only where it is installed
     except ImportError:
         return
     assert accepted == set(inspect.signature(ModelSystem.__init__).parameters) - {"self", "model"}
+
+
+def test_a_case_list_keeps_only_those_accounts():
+    """high-check runs both golden lines of its 12 accounts; the plain run keeps all 64."""
+    from runner import load_golden
+
+    from aml_graders import GRADER_NAMES
+    from paths import GOLDEN
+
+    cases = load_golden(GOLDEN, grader_names=GRADER_NAMES)
+    kept = run.only_cases(cases, "high-check")
+    assert len(kept) == 24
+    assert {case["id"][:3] for case in kept} == set(run.CARBON_CHECK)
+    assert len(run.only_cases(cases, "")) == 64
+    assert "cases" not in run.variant_settings("high-check")
 
 
 def test_the_golden_file_loads_with_this_evals_grader_names():
