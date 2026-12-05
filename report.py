@@ -313,6 +313,8 @@ def main() -> None:
         "mistral-large-2512",
         "mistral-large-4",
         "claude-opus-5-5",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
     ]
     table(
         ["slice", "n"] + runs,

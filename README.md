@@ -56,19 +56,20 @@ measure following money across accounts, working an alert over weeks, or perform
 
 ## 3. Result
 
-Runs of 8th November 2026, same prompt for each model; answers in `results/`.
+Runs of 8th November 2026 (Gemini: 4th December), same prompt for each model; answers in `results/`.
 
-| slice | n | rule (no model) | `mistral-small-2603` | `mistral-large-2512` | `mistral-large-4` | `claude-opus-5-5` |
-|---|---|---|---|---|---|---|
-| decision: escalate, single scheme | 10 | 30% | 100% | 100% | 100% | 80% |
-| decision: escalate, hub account | 6 | 17% | 100% | 100% | 100% | 50% |
-| **decision: close (the time saved)** | 16 | **94%** | **0%** | **0%** | **0%** | **88%** |
-| evidence: escalate, single scheme | 10 | 10% | 0% | 10% | 0% | 20% |
-| evidence: escalate, hub account | 6 | 0% | 0% | 0% | 0% | 17% |
-| evidence: close | 16 | 94% | 0% | 0% | 0% | 88% |
+| slice | n | rule (no model) | `mistral-small-2603` | `mistral-large-2512` | `mistral-large-4` | `claude-opus-5-5` | `gemini-4-carbon` | `gemini-4-hydrogen` |
+|---|---|---|---|---|---|---|---|---|
+| decision: escalate, single scheme | 10 | 30% | 100% | 100% | 100% | 80% | 70% | 90% |
+| decision: escalate, hub account | 6 | 17% | 100% | 100% | 100% | 50% | 33% | 83% |
+| **decision: close (the time saved)** | 16 | **94%** | **0%** | **0%** | **0%** | **88%** | **100%** | **75%** |
+| evidence: escalate, single scheme | 10 | 10% | 0% | 10% | 0% | 20% | 50% | 30% |
+| evidence: escalate, hub account | 6 | 0% | 0% | 0% | 0% | 17% | 17% | 0% |
+| evidence: close | 16 | 94% | 0% | 0% | 0% | 88% | 100% | 75% |
 
 Settings: the Mistral models at temperature 0 in JSON mode; Claude with no temperature setting and its format
-forced with a schema. Large 4 reasons before answering; Claude decides for each request whether to.
+forced with a schema. Large 4 reasons before answering; Claude decides for each request whether to. The Gemini
+models at temperature 0, with Claude's schema and their reasoning left at the API's default.
 
 **Human review:** 0 of 4 decisions right on four blind cases, in 7 minutes, before learning what this data looks
 like.
@@ -89,11 +90,11 @@ fails the other way: it closes almost everything, laundering included, so it is 
 
 **How sure are these scores?** With 16 normal accounts, each score has a wide range (exact 95% intervals):
 
-| decision | rule | Small | Large 3 | Large 4 | Claude |
-|---|---|---|---|---|---|
-| close, of 16 | 15 · 70–100% | 0 · 0–21% | 0 · 0–21% | 0 · 0–21% | 14 · 62–98% |
-| escalate, single scheme, of 10 | 3 · 7–65% | 10 · 69–100% | 10 · 69–100% | 10 · 69–100% | 8 · 44–97% |
-| escalate, hub account, of 6 | 1 · 0–64% | 6 · 54–100% | 6 · 54–100% | 6 · 54–100% | 3 · 12–88% |
+| decision | rule | Small | Large 3 | Large 4 | Claude | Carbon | Hydrogen |
+|---|---|---|---|---|---|---|---|
+| close, of 16 | 15 · 70–100% | 0 · 0–21% | 0 · 0–21% | 0 · 0–21% | 14 · 62–98% | 16 · 79–100% | 12 · 48–93% |
+| escalate, single scheme, of 10 | 3 · 7–65% | 10 · 69–100% | 10 · 69–100% | 10 · 69–100% | 8 · 44–97% | 7 · 35–93% | 9 · 55–100% |
+| escalate, hub account, of 6 | 1 · 0–64% | 6 · 54–100% | 6 · 54–100% | 6 · 54–100% | 3 · 12–88% | 2 · 4–78% | 5 · 36–100% |
 
 On closing, the ranges of Claude and the Mistral models do not overlap. Case by case, on the same 16 normal
 accounts, Claude closed 14 that Large 4 escalated and Large 4 closed none that Claude escalated (exact McNemar
