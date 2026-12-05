@@ -1,0 +1,187 @@
+{
+  "run": "gemini-4-carbon",
+  "date": "2026-12-04T23:35:27",
+  "code_commit": "b0e57c1 + uncommitted changes",
+  "python": "3.14.6",
+  "libraries": {
+    "mistralai": "3.7.0",
+    "anthropic": "2.8.0",
+    "google-genai": "3.7.0"
+  },
+  "settings": {
+    "model": "gemini-4-carbon",
+    "instruction": "You are an analyst in a bank's anti-money-laundering team. Analyze the account's transactions for possible money laundering and flag the suspicious rows. Then decide: ESCALATE (send it for investigation) or CLOSE (a false alarm).\nAnswer with a JSON object with exactly three fields, in this order:\n\"reason\": one or two sentences on what you saw;\n\"decision\": \"ESCALATE\" or \"CLOSE\";\n\"rows\": the ids of the suspicious rows, for example [\"T004\", \"T017\"], or [] if there are none.",
+    "alert_line": "Alert: This account has been flagged for suspicious activity.",
+    "response_format": "json_schema",
+    "temperature": 0,
+    "top_p": null
+  },
+  "calls": 32,
+  "prompt_tokens": 186746,
+  "completion_tokens": 153687,
+  "tokens_per_case": {
+    "cases/P01.md": [
+      1574,
+      722
+    ],
+    "cases/P02.md": [
+      1270,
+      1518
+    ],
+    "cases/P03.md": [
+      1935,
+      4868
+    ],
+    "cases/P04.md": [
+      797,
+      430
+    ],
+    "cases/P05.md": [
+      8764,
+      8478
+    ],
+    "cases/P06.md": [
+      9232,
+      2466
+    ],
+    "cases/P07.md": [
+      49082,
+      44949
+    ],
+    "cases/P08.md": [
+      37996,
+      35192
+    ],
+    "cases/P09.md": [
+      3782,
+      2273
+    ],
+    "cases/P10.md": [
+      3745,
+      9841
+    ],
+    "cases/P11.md": [
+      2079,
+      9012
+    ],
+    "cases/P12.md": [
+      2131,
+      3131
+    ],
+    "cases/P13.md": [
+      2163,
+      1451
+    ],
+    "cases/P14.md": [
+      3317,
+      6435
+    ],
+    "cases/P15.md": [
+      3179,
+      926
+    ],
+    "cases/P16.md": [
+      4287,
+      5001
+    ],
+    "cases/P17.md": [
+      3888,
+      1119
+    ],
+    "cases/P18.md": [
+      3840,
+      947
+    ],
+    "cases/P19.md": [
+      1146,
+      200
+    ],
+    "cases/P20.md": [
+      1720,
+      4377
+    ],
+    "cases/P21.md": [
+      1358,
+      586
+    ],
+    "cases/P22.md": [
+      3629,
+      670
+    ],
+    "cases/P23.md": [
+      1515,
+      529
+    ],
+    "cases/P24.md": [
+      3185,
+      568
+    ],
+    "cases/P25.md": [
+      4019,
+      693
+    ],
+    "cases/P26.md": [
+      3721,
+      898
+    ],
+    "cases/P27.md": [
+      3924,
+      1388
+    ],
+    "cases/P28.md": [
+      3792,
+      2068
+    ],
+    "cases/P29.md": [
+      3835,
+      672
+    ],
+    "cases/P30.md": [
+      3868,
+      589
+    ],
+    "cases/P31.md": [
+      4022,
+      436
+    ],
+    "cases/P32.md": [
+      3951,
+      1254
+    ]
+  },
+  "thinking_tokens_per_case": {
+    "cases/P01.md": 646,
+    "cases/P02.md": 1417,
+    "cases/P03.md": 4710,
+    "cases/P04.md": 357,
+    "cases/P05.md": 8171,
+    "cases/P06.md": 2287,
+    "cases/P07.md": 44794,
+    "cases/P08.md": 34926,
+    "cases/P09.md": 2187,
+    "cases/P10.md": 9691,
+    "cases/P11.md": 8872,
+    "cases/P12.md": 3010,
+    "cases/P13.md": 1319,
+    "cases/P14.md": 6318,
+    "cases/P15.md": 793,
+    "cases/P16.md": 4907,
+    "cases/P17.md": 1050,
+    "cases/P18.md": 877,
+    "cases/P19.md": 125,
+    "cases/P20.md": 4288,
+    "cases/P21.md": 491,
+    "cases/P22.md": 594,
+    "cases/P23.md": 453,
+    "cases/P24.md": 492,
+    "cases/P25.md": 617,
+    "cases/P26.md": 830,
+    "cases/P27.md": 1299,
+    "cases/P28.md": 1964,
+    "cases/P29.md": 603,
+    "cases/P30.md": 523,
+    "cases/P31.md": 373,
+    "cases/P32.md": 1163
+  },
+  "libraries_note": "google-genai added on Dec 4 after the run: run.py did not list it yet; same environment"
+}

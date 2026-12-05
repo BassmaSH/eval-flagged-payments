@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruff==0.17.5 pytest
+      - run: pip install ruff==0.17.5 pytest -r requirements.txt  # model libraries: imported by the tests, no API call
       - run: ruff format --check .
       - run: ruff check .
       - run: pytest -q

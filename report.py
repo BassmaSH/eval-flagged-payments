@@ -409,12 +409,50 @@ def main() -> None:
     print_probe()
 
     print("## The words each run uses (accounts of 32 whose reason contains the term)\n")
-    names = sorted(
+    names = [name for name in saved_runs() if len(answers(name)) == len(GOLDEN)]  # all 32 only
+    table(["run", *TERMS, "cycle or circular"], [[name] + vocabulary(name) for name in names])
+
+    print_checks()
+
+
+def saved_runs() -> list[str]:
+    """The finished runs in results/, the rule left out."""
+    return sorted(
         p.name[:-5]
         for p in paths.RESULTS.glob("*.json")
         if p.name.count(".") == 1 and p.name != "rule.json"
     )
-    table(["run", *TERMS, "cycle or circular"], [[name] + vocabulary(name) for name in names])
+
+
+CHECK_BASE = "gemini-4-carbon"  # the Dec 4 run the Dec 5 checks repeat on a few accounts
+
+
+def decision_and_thinking(run_name: str, account: str) -> str:
+    """The decision on one account, with the reasoning tokens the API reported, or a dash."""
+    output = answers(run_name).get(f"{account}-decision")
+    if output is None:
+        return "-"
+    answer, _ = parse(output)
+    meta_file = paths.RESULTS / f"{run_name}.meta.json"
+    meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
+    tokens = meta.get("thinking_tokens_per_case", {}).get(f"cases/{account}.md")
+    decision = str((answer or {}).get("decision", "?"))
+    return f"{decision} ({tokens})" if tokens is not None else decision
+
+
+def print_checks() -> None:
+    """Runs on a few accounts (a variant with a case list), case by case against the Dec 4 run."""
+    checks = [name for name in saved_runs() if len(answers(name)) < len(GOLDEN)]
+    if not checks:
+        return
+    print("## Checks on a few accounts: decision (reasoning tokens), against the Dec 4 run\n")
+    accounts = sorted({i[:3] for name in checks for i in answers(name)})
+    rows = [
+        [account, GOLDEN[f"{account}-decision"]["expected"]["value"]]
+        + [decision_and_thinking(name, account) for name in [CHECK_BASE, *checks]]
+        for account in accounts
+    ]
+    table(["account", "expected", CHECK_BASE, *checks], rows)
 
 
 if __name__ == "__main__":
