@@ -1,6 +1,6 @@
 # Can a language model reduce the number of false positives in AML alert queues?
 
-*This is a summary of a very small benchmark: 32 flagged accounts from IBM's synthetic bank, a rule baseline, three Mistral models, and Claude Opus 5.5 as an external reference. The full record, with each prediction written before its run, is in [`NOTEBOOK.md`](docs/NOTEBOOK.md).*
+*This is a summary of a very small benchmark: 32 flagged accounts from IBM's synthetic bank, a rule baseline, three Mistral models, Claude Opus 5.5 as an external reference, and two Gemini models (added in December). The full record, with each prediction written before its run, is in [`NOTEBOOK.md`](docs/NOTEBOOK.md).*
 
 **The decision.** Whether to put a language model in front of the alert queue. It would filter out clear false alarms and pass the rest to an analyst, with the transactions that matter.
 
@@ -12,6 +12,8 @@ each to the model as flagged, and scored its decision and the transactions it ci
 Large 4) escalated every account and closed none of the 16 false alarms. For comparison, we tested Claude Opus 5.5
 four times on the same cases: each time it closed 14 of 16 false alarms and caught 11 or 12 of 16 laundering
 accounts. So the task can be done from a single account, and the gap lies with the models.
+We later ran Google's Gemini 4 Carbon and Gemini 4 Hydrogen the same way. Carbon closed all 16 false alarms but
+caught only 9 of the 16 laundering accounts; Hydrogen caught 14 and closed 12.
 
 **The caveat.** Claude did not come to this test cold. Asked what laundering looks like in a network of
 transactions, it names seven of the eight patterns this data is built from, including the four particular to the data's own literature (scatter-gather, gather-scatter, bipartite, stack). So it knows
@@ -46,7 +48,20 @@ and 4, and [testing the cause](docs/REPORT.md#3-testing-the-cause) for reading 1
 the main result; on Small 4, prompt changes moved which feature it decides from and not its method
 ([the report](docs/REPORT.md#3-testing-the-cause)).
 
-## 2. What is measured, and what is not
+## 2. What we saw in Gemini
+
+Two observations, from one run of each model. Gemini returns its reasoning only as a summary, and only when asked;
+we did not use that in these runs.
+
+1. **Carbon assumes the other accounts belong to the same company.** It missed four hubs, and gave the same
+   explanation for all four: two-way transfers with one or two accounts read as a company moving its own cash
+   ("liquidity sweeps between affiliated accounts", "treasury operations"). Nothing in the data says the accounts are
+   related. The explanation appears on exactly the four hubs it missed and on no account it got right.
+2. **Its wrong decisions are short ones.** On single laundering accounts, Carbon reasoned about 650 tokens on the
+   ones it got wrong and about 3,000 on the ones it got right. One retry with Gemini's highest thinking setting (P04:
+   48,020 tokens instead of 357) gave the same wrong answer, so on that account the problem is not how long it thinks.
+
+## 3. What is measured, and what is not
 
 32 flagged accounts from IBM's synthetic bank (Sep 1–18, 2022): 16 laundering, 16 normal (8 drawn at random, 8
 chosen from 15 candidates because they look most like an alert). The model sees one account's transactions and a generic alert, and answers in JSON: a reason, ESCALATE or CLOSE, and the ids of the suspicious rows. Two scores per account: the **decision** and the **evidence** (laundering account: more than half of the laundering rows cited and no normal row; normal account: no row cited).
@@ -54,7 +69,7 @@ chosen from 15 candidates because they look most like an alert). The model sees 
 It measures the first step of an analyst's work: one account, one decision, the rows that justify it. It does not
 measure following money across accounts, working an alert over weeks, or performance on a real bank's data.
 
-## 3. Result
+## 4. Result
 
 Runs of 8th November 2026 (Gemini: 4th December), same prompt for each model; answers in `results/`.
 
@@ -104,7 +119,7 @@ Claude none that Large 4 missed (p = 0.06), which 16 cases cannot settle. The so
 The gap does not come from the setup: Large 4 rerun with Claude's answer format, then with normal randomness, gave
 the same result ([the check](docs/REPORT.md#1-is-it-the-harness)).
 
-## 4. Limits, in short
+## 5. Limits, in short
 
 - **Synthetic data:** no real bank or person involved at all.
 - **Public data:** public since 2023, so any model could have read how it behaves.
@@ -115,7 +130,7 @@ the same result ([the check](docs/REPORT.md#1-is-it-the-harness)).
 
 The full list, with costs, is in [the report](docs/REPORT.md#4-limits).
 
-## 5. Read more
+## 6. Read more
 
 | document | what it is |
 |---|---|
@@ -124,7 +139,7 @@ The full list, with costs, is in [the report](docs/REPORT.md#4-limits).
 | [`docs/ANSWERS.md`](docs/ANSWERS.md) | what Claude and Large 4 answered on each of the 32 accounts, generated from `results/` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | the conventions of the code and how each is checked |
 
-## 6. Reproduce it
+## 7. Reproduce it
 
 ```bash
 python report.py                        # the tables above, rebuilt from results/, no API call
