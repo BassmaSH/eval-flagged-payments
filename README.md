@@ -1,6 +1,6 @@
 # Can a language model reduce the number of false positives in AML alert queues?
 
-*This is a summary of a very small benchmark: 32 flagged accounts from IBM's synthetic bank, a rule baseline, three Mistral models, and Claude Opus 5.5 as an external reference. The full record, with each prediction written before its run, is in [`NOTEBOOK.md`](docs/NOTEBOOK.md).*
+*This is a summary of a very small benchmark: 32 flagged accounts from IBM's synthetic bank, a rule baseline, three Mistral models, Claude Opus 5.5 as an external reference, and two Gemini models (added in December). The full record, with each prediction written before its run, is in [`NOTEBOOK.md`](docs/NOTEBOOK.md).*
 
 **The decision.** Whether to put a language model in front of the alert queue. It would filter out clear false alarms and pass the rest to an analyst, with the transactions that matter.
 
@@ -12,6 +12,8 @@ each to the model as flagged, and scored its decision and the transactions it ci
 Large 4) escalated every account and closed none of the 16 false alarms. For comparison, we tested Claude Opus 5.5
 four times on the same cases: each time it closed 14 of 16 false alarms and caught 11 or 12 of 16 laundering
 accounts. So the task can be done from a single account, and the gap lies with the models.
+We later ran Google's Gemini 4 Carbon and Gemini 4 Hydrogen the same way. Carbon closed all 16 false alarms but
+caught only 9 of the 16 laundering accounts; Hydrogen caught 14 and closed 12.
 
 **The caveat.** Claude did not come to this test cold. Asked what laundering looks like in a network of
 transactions, it names seven of the eight patterns this data is built from, including the four particular to the data's own literature (scatter-gather, gather-scatter, bipartite, stack). So it knows
@@ -46,7 +48,20 @@ and 4, and [testing the cause](docs/REPORT.md#3-testing-the-cause) for reading 1
 the main result; on Small 4, prompt changes moved which feature it decides from and not its method
 ([the report](docs/REPORT.md#3-testing-the-cause)).
 
-## 2. What is measured, and what is not
+## 2. What we saw in Gemini
+
+Two observations, from one run of each model. Gemini returns its reasoning only as a summary, and only when asked;
+we did not use that in these runs.
+
+1. **Carbon assumes the other accounts belong to the same company.** It missed four hubs, and gave the same
+   explanation for all four: two-way transfers with one or two accounts read as a company moving its own cash
+   ("liquidity sweeps between affiliated accounts", "treasury operations"). Nothing in the data says the accounts are
+   related. The explanation appears on exactly the four hubs it missed and on no account it got right.
+2. **Its wrong decisions are short ones.** On single laundering accounts, Carbon reasoned about 650 tokens on the
+   ones it got wrong and about 3,000 on the ones it got right. One retry with Gemini's highest thinking setting (P04:
+   48,020 tokens instead of 357) gave the same wrong answer, so on that account the problem is not how long it thinks.
+
+## 3. What is measured, and what is not
 
 32 flagged accounts from IBM's synthetic bank (Sep 1–18, 2022): 16 laundering, 16 normal (8 drawn at random, 8
 chosen from 15 candidates because they look most like an alert). The model sees one account's transactions and a generic alert, and answers in JSON: a reason, ESCALATE or CLOSE, and the ids of the suspicious rows. Two scores per account: the **decision** and the **evidence** (laundering account: more than half of the laundering rows cited and no normal row; normal account: no row cited).
@@ -54,21 +69,22 @@ chosen from 15 candidates because they look most like an alert). The model sees 
 It measures the first step of an analyst's work: one account, one decision, the rows that justify it. It does not
 measure following money across accounts, working an alert over weeks, or performance on a real bank's data.
 
-## 3. Result
+## 4. Result
 
-Runs of 8th November 2026, same prompt for each model; answers in `results/`.
+Runs of 8th November 2026 (Gemini: 4th December), same prompt for each model; answers in `results/`.
 
-| slice | n | rule (no model) | `mistral-small-2603` | `mistral-large-2512` | `mistral-large-4` | `claude-opus-5-5` |
-|---|---|---|---|---|---|---|
-| decision: escalate, single scheme | 10 | 30% | 100% | 100% | 100% | 80% |
-| decision: escalate, hub account | 6 | 17% | 100% | 100% | 100% | 50% |
-| **decision: close (the time saved)** | 16 | **94%** | **0%** | **0%** | **0%** | **88%** |
-| evidence: escalate, single scheme | 10 | 10% | 0% | 10% | 0% | 20% |
-| evidence: escalate, hub account | 6 | 0% | 0% | 0% | 0% | 17% |
-| evidence: close | 16 | 94% | 0% | 0% | 0% | 88% |
+| slice | n | rule (no model) | `mistral-small-2603` | `mistral-large-2512` | `mistral-large-4` | `claude-opus-5-5` | `gemini-4-carbon` | `gemini-4-hydrogen` |
+|---|---|---|---|---|---|---|---|---|
+| decision: escalate, single scheme | 10 | 30% | 100% | 100% | 100% | 80% | 70% | 90% |
+| decision: escalate, hub account | 6 | 17% | 100% | 100% | 100% | 50% | 33% | 83% |
+| **decision: close (the time saved)** | 16 | **94%** | **0%** | **0%** | **0%** | **88%** | **100%** | **75%** |
+| evidence: escalate, single scheme | 10 | 10% | 0% | 10% | 0% | 20% | 50% | 30% |
+| evidence: escalate, hub account | 6 | 0% | 0% | 0% | 0% | 17% | 17% | 0% |
+| evidence: close | 16 | 94% | 0% | 0% | 0% | 88% | 100% | 75% |
 
 Settings: the Mistral models at temperature 0 in JSON mode; Claude with no temperature setting and its format
-forced with a schema. Large 4 reasons before answering; Claude decides for each request whether to.
+forced with a schema. Large 4 reasons before answering; Claude decides for each request whether to. The Gemini
+models at temperature 0, with Claude's schema and their reasoning left at the API's default.
 
 **Human review:** 0 of 4 decisions right on four blind cases, in 7 minutes, before learning what this data looks
 like.
@@ -89,11 +105,11 @@ fails the other way: it closes almost everything, laundering included, so it is 
 
 **How sure are these scores?** With 16 normal accounts, each score has a wide range (exact 95% intervals):
 
-| decision | rule | Small | Large 3 | Large 4 | Claude |
-|---|---|---|---|---|---|
-| close, of 16 | 15 · 70–100% | 0 · 0–21% | 0 · 0–21% | 0 · 0–21% | 14 · 62–98% |
-| escalate, single scheme, of 10 | 3 · 7–65% | 10 · 69–100% | 10 · 69–100% | 10 · 69–100% | 8 · 44–97% |
-| escalate, hub account, of 6 | 1 · 0–64% | 6 · 54–100% | 6 · 54–100% | 6 · 54–100% | 3 · 12–88% |
+| decision | rule | Small | Large 3 | Large 4 | Claude | Carbon | Hydrogen |
+|---|---|---|---|---|---|---|---|
+| close, of 16 | 15 · 70–100% | 0 · 0–21% | 0 · 0–21% | 0 · 0–21% | 14 · 62–98% | 16 · 79–100% | 12 · 48–93% |
+| escalate, single scheme, of 10 | 3 · 7–65% | 10 · 69–100% | 10 · 69–100% | 10 · 69–100% | 8 · 44–97% | 7 · 35–93% | 9 · 55–100% |
+| escalate, hub account, of 6 | 1 · 0–64% | 6 · 54–100% | 6 · 54–100% | 6 · 54–100% | 3 · 12–88% | 2 · 4–78% | 5 · 36–100% |
 
 On closing, the ranges of Claude and the Mistral models do not overlap. Case by case, on the same 16 normal
 accounts, Claude closed 14 that Large 4 escalated and Large 4 closed none that Claude escalated (exact McNemar
@@ -103,7 +119,7 @@ Claude none that Large 4 missed (p = 0.06), which 16 cases cannot settle. The so
 The gap does not come from the setup: Large 4 rerun with Claude's answer format, then with normal randomness, gave
 the same result ([the check](docs/REPORT.md#1-is-it-the-harness)).
 
-## 4. Limits, in short
+## 5. Limits, in short
 
 - **Synthetic data:** no real bank or person involved at all.
 - **Public data:** public since 2023, so any model could have read how it behaves.
@@ -114,7 +130,7 @@ the same result ([the check](docs/REPORT.md#1-is-it-the-harness)).
 
 The full list, with costs, is in [the report](docs/REPORT.md#4-limits).
 
-## 5. Read more
+## 6. Read more
 
 | document | what it is |
 |---|---|
@@ -123,7 +139,7 @@ The full list, with costs, is in [the report](docs/REPORT.md#4-limits).
 | [`docs/ANSWERS.md`](docs/ANSWERS.md) | what Claude and Large 4 answered on each of the 32 accounts, generated from `results/` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | the conventions of the code and how each is checked |
 
-## 6. Reproduce it
+## 7. Reproduce it
 
 ```bash
 python report.py                        # the tables above, rebuilt from results/, no API call
